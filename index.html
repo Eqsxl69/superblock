@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER BLOCK // 城市闖關計劃 — Level Up Your Daily Grind</title>
+
+  <!-- Google Fonts: Fredoka (arcade display), Space Grotesk (geometric), Noto Sans TC (Traditional Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F2',
+            ink: '#181A1F',
+            sred: '#E52521',
+            sblue: '#049CD8',
+            sgold: '#FBD000',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Noto Sans TC', 'sans-serif'],
+            sans: ['Space Grotesk', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       SUPER BLOCK NEO-BRUTALIST ARCADE SYSTEM
+       ========================================= */
+    :root {
+      --bg-cream: #FAF8F2;
+      --ink: #181A1F;
+      --red: #E52521;
+      --blue: #049CD8;
+      --gold: #FBD000;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(24, 26, 31, 0.08) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    /* Crisp Neo-Brutalist Borders & Hard Shadows */
+    .sb-border {
+      border: 3px solid var(--ink);
+    }
+
+    .sb-shadow {
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .sb-shadow-sm {
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .sb-shadow-lg {
+      box-shadow: 8px 8px 0px var(--ink);
+    }
+
+    .sb-btn {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sb-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .sb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Interactive 3D-Styled Flat Vector Block */
+    .quest-block {
+      position: relative;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .quest-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 10px 0px var(--ink);
+    }
+
+    /* Upward Bump Animation when hit */
+    @keyframes blockBump {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-22px) scale(1.06); }
+      70% { transform: translateY(3px) scale(0.97); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .animate-bump {
+      animation: blockBump 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gentle Floating Animation for Hero Gold Blocks */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 3.8s ease-in-out 1.2s infinite;
+    }
+
+    /* Floating +XP Pop Text */
+    @keyframes xpFloatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      30% { opacity: 1; transform: translate(-50%, -26px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -64px) scale(0.95); }
+    }
+
+    .xp-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #FBD000;
+      -webkit-text-stroke: 1.5px #181A1F;
+      text-shadow: 2px 2px 0 #181A1F;
+      animation: xpFloatUp 0.85s ease-out forwards;
+    }
+
+    /* Star Particle Burst */
+    @keyframes starBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(140deg); }
+    }
+
+    .star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      animation: starBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    /* Storyboard Slide Transition */
+    .storyboard-scene {
+      display: none;
+    }
+    .storyboard-scene.active {
+      display: block;
+      animation: fadeInScene 0.35s ease;
+    }
+    @keyframes fadeInScene {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Perk Card Active Highlight */
+    .perk-card.unlocked {
+      background-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F2;
+      border-left: 2px solid #181A1F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #181A1F;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sgold selection:text-ink">
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR (WITH EN | 繁中 SWITCHER)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b-[3px] border-ink">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2 group shrink-0">
+        <!-- Custom SVG Geometric Isometric Block Logo -->
+        <svg class="w-8 h-8 sm:w-10 sm:h-10 transition-transform group-hover:-rotate-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="14" width="20" height="20" rx="3" fill="#E52521" stroke="#181A1F" stroke-width="3.2"/>
+          <rect x="24" y="14" width="20" height="20" rx="3" fill="#049CD8" stroke="#181A1F" stroke-width="3.2"/>
+          <rect x="14" y="4" width="20" height="20" rx="3" fill="#FBD000" stroke="#181A1F" stroke-width="3.2"/>
+          <path d="M24 19V10M24 10L20 14M24 10L28 14" stroke="#181A1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="leading-none">
+          <span class="font-display font-bold text-lg sm:text-2xl tracking-tight text-ink block">SUPER BLOCK</span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-wider text-ink/70 uppercase hidden sm:block">城市闖關計劃</span>
+        </div>
+      </a>
+
+      <!-- Desktop Smooth-Scroll Links -->
+      <nav class="hidden lg:flex items-center gap-5 font-bold text-sm uppercase tracking-wide">
+        <a href="#concept" data-i18n="nav_concept" class="hover:text-sred transition-colors">Concept</a>
+        <a href="#quest" data-i18n="nav_blocks" class="hover:text-sblue transition-colors">Blocks</a>
+        <a href="#promo" data-i18n="nav_video" class="hover:text-sred transition-colors">Video</a>
+        <a href="#schedule" data-i18n="nav_schedule" class="hover:text-sblue transition-colors">Schedule</a>
+        <a href="#join" data-i18n="nav_pass" class="hover:text-sred transition-colors">Pass</a>
+      </nav>
+
+      <!-- Right Controls: XP Counter + SFX Toggle + EN | 繁中 Switcher -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Live XP Badge -->
+        <div id="xp-badge" class="flex items-center gap-1 bg-sgold px-2.5 sm:px-3 py-1.5 rounded-xl sb-border sb-shadow-sm font-display font-bold text-xs sm:text-sm transition-transform" title="Bump blocks around the page to earn XP!">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="#181A1F" aria-hidden="true">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+          <span id="xp-counter">0</span>
+          <span class="text-[10px] sm:text-xs font-sans font-bold">XP</span>
+        </div>
+
+        <!-- Sound Effects Toggle -->
+        <button id="sound-toggle" type="button" aria-label="Toggle retro sound effects" class="sb-btn bg-white px-2 sm:px-2.5 py-1.5 rounded-xl flex items-center gap-1 text-xs font-bold">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label" class="hidden sm:inline" data-i18n="sfx_on">SFX ON</span>
+        </button>
+
+        <!-- EN | 繁中 Segmented Language Switcher -->
+        <div class="inline-flex rounded-xl sb-border sb-shadow-sm overflow-hidden bg-white" role="group" aria-label="Language switcher">
+          <button id="lang-en" type="button" onclick="setLanguage('en', true)"
+            class="px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-ink text-sgold cursor-pointer">
+            EN
+          </button>
+          <button id="lang-tc" type="button" onclick="setLanguage('tc', true)"
+            class="px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-white text-ink border-l-[3px] border-ink cursor-pointer">
+            繁中
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Quick Nav Strip -->
+    <div class="lg:hidden border-t-2 border-ink/15 bg-cream px-3 py-2 flex items-center justify-around text-[11px] font-bold uppercase tracking-wide">
+      <a href="#concept" data-i18n="nav_concept" class="py-1 px-1.5 hover:text-sred">Concept</a>
+      <a href="#quest" data-i18n="nav_blocks" class="py-1 px-1.5 hover:text-sblue">Blocks</a>
+      <a href="#promo" data-i18n="nav_video" class="py-1 px-1.5 hover:text-sred">Video</a>
+      <a href="#schedule" data-i18n="nav_schedule" class="py-1 px-1.5 hover:text-sblue">Schedule</a>
+      <a href="#join" data-i18n="nav_pass" class="py-1 px-1.5 hover:text-sred">Pass</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-5xl mx-auto relative">
+
+        <!-- Interactive Floating Gold Arrow Block (Left) -->
+        <button type="button" onclick="bumpHeroBlock(this, event)" aria-label="Hit floating gold block for 50 XP"
+          class="hero-gold-block animate-float hidden sm:flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-sgold rounded-2xl sb-border sb-shadow absolute -left-2 md:left-0 top-10 cursor-pointer hover:scale-105 transition-transform"
+          title="Click me for +50 XP!">
+          <svg class="w-9 h-9 md:w-11 md:h-11" viewBox="0 0 36 36" fill="none">
+            <path d="M18 28V8M18 8L9 17M18 8L27 17" stroke="#181A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Interactive Floating Gold Arrow Block (Right) -->
+        <button type="button" onclick="bumpHeroBlock(this, event)" aria-label="Hit floating gold block for 50 XP"
+          class="hero-gold-block animate-float-delayed hidden sm:flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-sgold rounded-2xl sb-border sb-shadow absolute -right-2 md:right-0 top-14 cursor-pointer hover:scale-105 transition-transform"
+          title="Click me for +50 XP!">
+          <svg class="w-9 h-9 md:w-11 md:h-11" viewBox="0 0 36 36" fill="none">
+            <path d="M18 28V8M18 8L9 17M18 8L27 17" stroke="#181A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Hero Content Container -->
+        <div class="text-center max-w-3xl mx-auto">
+          <!-- Prominent Revival Pill Badge -->
+          <div class="inline-flex items-center gap-2 bg-sgold px-4 sm:px-5 py-2 rounded-full sb-border sb-shadow-sm mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-sred border border-ink animate-pulse shrink-0"></span>
+            <span data-i18n="hero_badge" class="text-[11px] sm:text-xs md:text-sm font-bold tracking-wider uppercase text-ink">
+              A 90s/00s SUPER MARIO BROS. REVIVAL EXPERIENCE
+            </span>
+          </div>
+
+          <!-- Main Display Title -->
+          <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl tracking-tight text-sred leading-[0.95] mb-4"
+              style="-webkit-text-stroke: 2.5px #181A1F; text-shadow: 5px 5px 0px #FBD000, 8px 8px 0px #181A1F;">
+            SUPER BLOCK
+          </h1>
+
+          <!-- Subtitle & Tagline -->
+          <p class="font-display font-bold text-xl sm:text-3xl text-ink mb-4">
+            <span data-i18n="hero_subtitle_prefix">城市闖關計劃 — </span><span data-i18n="hero_tagline" class="underline decoration-sgold decoration-4 underline-offset-4">Level Up Your Daily Grind</span>
+          </p>
+
+          <p data-i18n-html="hero_desc" class="text-base sm:text-lg text-ink/80 max-w-xl mx-auto mb-8 font-medium">
+            Reimagining the iconic 1990s/2000s <strong>Super Mario Bros. (孖寶兄弟)</strong> side-scrolling spirit as a real-life campus pop-up quest for Hong Kong university students.
+          </p>
+
+          <!-- Mobile Interactive Gold Block Row -->
+          <div class="flex sm:hidden justify-center gap-4 mb-7">
+            <button type="button" onclick="bumpHeroBlock(this, event)" class="w-14 h-14 bg-sgold rounded-xl sb-border sb-shadow-sm flex items-center justify-center" aria-label="Hit gold block for 50 XP">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><path d="M18 28V8M18 8L9 17M18 8L27 17" stroke="#181A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" onclick="bumpHeroBlock(this, event)" class="w-14 h-14 bg-sgold rounded-xl sb-border sb-shadow-sm flex items-center justify-center" aria-label="Hit gold block for 50 XP">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><path d="M18 28V8M18 8L9 17M18 8L27 17" stroke="#181A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <!-- Two Hero CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#quest" class="sb-btn w-full sm:w-auto bg-sred text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl inline-flex items-center justify-center gap-2">
+              <span data-i18n="hero_cta_quest">Start the Quest</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#promo" class="sb-btn w-full sm:w-auto bg-sblue text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl inline-flex items-center justify-center gap-2">
+              <span data-i18n="hero_cta_video">Watch 35s Promo</span>
+              <span aria-hidden="true">▶</span>
+            </a>
+          </div>
+
+          <!-- Subtle Tip -->
+          <p data-i18n="hero_tip" class="mt-6 text-xs font-bold uppercase tracking-widest text-ink/60">
+            Tip: Tap the floating gold arrow blocks to collect +50 XP
+          </p>
+        </div>
+
+        <!-- Stepped Red & Blue Side-Scrolling Platform Graphic -->
+        <div class="mt-10 max-w-3xl mx-auto" aria-hidden="true">
+          <div class="grid grid-cols-6 gap-2 sm:gap-3 items-end">
+            <div class="h-5 sm:h-6 bg-sblue sb-border rounded-md"></div>
+            <div class="h-7 sm:h-8 bg-sred sb-border rounded-md"></div>
+            <div class="h-5 sm:h-6 bg-sblue sb-border rounded-md"></div>
+            <div class="h-9 sm:h-10 bg-sred sb-border rounded-md"></div>
+            <div class="h-7 sm:h-8 bg-sblue sb-border rounded-md"></div>
+            <div class="h-11 sm:h-12 bg-sgold sb-border rounded-md flex items-center justify-center">
+              <span class="font-display font-bold text-xs text-ink">↑</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Arcade Event Strip -->
+        <div class="mt-6 max-w-3xl mx-auto bg-white px-5 py-3 rounded-2xl sb-border sb-shadow-sm text-center">
+          <p class="font-display font-bold text-xs sm:text-sm md:text-base tracking-wider uppercase text-ink">
+            <span data-i18n="event_strip_date">DEC 12–13, 2026</span> &nbsp;•&nbsp; <span data-i18n="event_strip_venue">STUDENT HUB, HONG KONG</span> &nbsp;•&nbsp; <span class="text-sred">@SUPERBLOCK.HK</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. REVIVAL CONCEPT SECTION
+         ========================================================= -->
+    <section id="concept" class="py-16 sm:py-20 px-4 sm:px-6 border-t-[3px] border-ink bg-cream">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <span data-i18n="concept_kicker" class="inline-block bg-ink text-sgold text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-lg sb-border sb-shadow-sm mb-3">
+            Revival Concept
+          </span>
+          <h2 data-i18n="concept_title" class="font-display font-bold text-3xl sm:text-5xl text-ink mb-2">
+            Why Super Mario Bros. (孖寶兄弟)?
+          </h2>
+          <p data-i18n="concept_subtitle" class="text-ink/75 font-medium text-base sm:text-lg max-w-2xl mx-auto">
+            Translating classic 1990s/2000s platformer mechanics into a tactile, stress-busting campus experience for modern Hong Kong university students.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Red -->
+          <div class="bg-white p-6 rounded-2xl sb-border sb-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-sred sb-border sb-shadow-sm flex items-center justify-center text-white font-display font-bold text-2xl mb-4">
+                ?
+              </div>
+              <span data-i18n="concept_c1_tag" class="text-xs font-bold uppercase tracking-wider text-sred block mb-1">01 • Curiosity</span>
+              <h3 data-i18n="concept_c1_title" class="font-display font-bold text-xl sm:text-2xl text-ink mb-2">
+                Question-Block Curiosity
+              </h3>
+              <p data-i18n="concept_c1_desc" class="text-sm text-ink/80 leading-relaxed">
+                Turning routine study days into mini surprises and instant feedback—every tap, jump, and campus checkpoint rewards curiosity with immediate delight.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Blue -->
+          <div class="bg-white p-6 rounded-2xl sb-border sb-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-sblue sb-border sb-shadow-sm flex items-center justify-center text-white font-display font-bold text-2xl mb-4">
+                →
+              </div>
+              <span data-i18n="concept_c2_tag" class="text-xs font-bold uppercase tracking-wider text-sblue block mb-1">02 • Momentum</span>
+              <h3 data-i18n="concept_c2_title" class="font-display font-bold text-xl sm:text-2xl text-ink mb-2">
+                Side-Scrolling Momentum
+              </h3>
+              <p data-i18n="concept_c2_desc" class="text-sm text-ink/80 leading-relaxed">
+                Breaking desk fatigue with forward action—translating classic World 1-1 forward movement into fun, bite-sized campus stages.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Gold -->
+          <div class="bg-white p-6 rounded-2xl sb-border sb-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-sgold sb-border sb-shadow-sm flex items-center justify-center text-ink font-display font-bold text-2xl mb-4">
+                ★
+              </div>
+              <span data-i18n="concept_c3_tag" class="text-xs font-bold uppercase tracking-wider text-ink/70 block mb-1">03 • Community</span>
+              <h3 data-i18n="concept_c3_title" class="font-display font-bold text-xl sm:text-2xl text-ink mb-2">
+                Co-Op Campus Community
+              </h3>
+              <p data-i18n="concept_c3_desc" class="text-sm text-ink/80 leading-relaxed">
+                Bringing solo gaming nostalgia into a live campus hub—earning real XP, stamps, and perks together at Student Hub, Hong Kong.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTERACTIVE 3-BLOCK CHALLENGE
+         ========================================================= -->
+    <section id="quest" class="py-16 sm:py-20 px-4 sm:px-6 border-t-[3px] border-ink bg-white/60">
+      <div class="max-w-5xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center mb-10">
+          <span data-i18n="quest_kicker" class="inline-block bg-sblue text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-lg sb-border sb-shadow-sm mb-3">
+            Interactive Stage
+          </span>
+          <h2 data-i18n="quest_title" class="font-display font-bold text-3xl sm:text-5xl text-ink mb-2">
+            Hit the Blocks to Level Up
+          </h2>
+          <p data-i18n="quest_subtitle" class="text-ink/75 font-medium text-base sm:text-lg">
+            Tap all 3 arcade blocks below to reveal event zones, collect XP, and unlock the Stage Clear bonus.
+          </p>
+        </div>
+
+        <!-- Daily Grind Level-Up Progress Bar -->
+        <div class="max-w-2xl mx-auto mb-10 bg-cream p-4 sm:p-5 rounded-2xl sb-border sb-shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span data-i18n="quest_progress_label" class="font-display font-bold text-sm sm:text-base uppercase tracking-wide">Daily Grind Level-Up Progress</span>
+            <span id="progress-text" class="font-display font-bold text-sm sm:text-base bg-ink text-sgold px-2.5 py-0.5 rounded-lg">0 / 3</span>
+          </div>
+          <div class="w-full h-5 bg-white rounded-full sb-border overflow-hidden p-0.5">
+            <div id="progress-fill" class="h-full bg-sgold rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 3 Tactile 3D-Styled Flat Vector Blocks -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10">
+          <!-- Block 1: Red (+100 XP) -->
+          <div class="flex flex-col items-center">
+            <button type="button" id="block-1" onclick="hitQuestBlock(1, 100, this, event)"
+              class="quest-block w-full max-w-[260px] h-44 bg-sred rounded-2xl flex flex-col items-center justify-center text-white p-4 relative overflow-hidden">
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute top-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute top-3 right-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute bottom-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute bottom-3 right-3"></span>
+
+              <svg class="w-11 h-11 mb-1.5" viewBox="0 0 40 40" fill="none">
+                <path d="M6 22C6 12 12 6 20 6C28 6 34 12 34 22H6Z" fill="#FAF8F2" stroke="#181A1F" stroke-width="3.2" stroke-linejoin="round"/>
+                <circle cx="14" cy="14" r="3" fill="#E52521"/>
+                <circle cx="26" cy="14" r="3" fill="#E52521"/>
+                <rect x="13" y="22" width="14" height="11" rx="3" fill="#FBD000" stroke="#181A1F" stroke-width="3.2"/>
+              </svg>
+              <span class="font-display font-bold text-xl" style="text-shadow: 2px 2px 0 #181A1F;">01 • +100 XP</span>
+              <span data-i18n="block_tap" class="font-bold text-[11px] uppercase tracking-widest bg-ink/30 px-3 py-0.5 rounded-full mt-1">Tap to Hit!</span>
+            </button>
+            <div id="perk-1" class="perk-card mt-5 w-full bg-cream/80 p-5 rounded-2xl sb-border sb-shadow-sm transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span data-i18n="b1_badge" class="text-xs font-bold uppercase tracking-wider bg-sred text-white px-2.5 py-0.5 rounded-md border-2 border-ink">01 / BREAK THE SLUMP</span>
+                <span id="status-1" class="text-xs font-bold text-ink/50" data-i18n="status_locked">LOCKED</span>
+              </div>
+              <h3 data-i18n="b1_title" class="font-display font-bold text-xl mb-1">60-Second Sprint Challenge</h3>
+              <p data-i18n="b1_desc" class="text-sm text-ink/80">
+                Escape the desk slump with a 60-second sprint challenge across our arcade reaction walls and movement checkpoints.
+              </p>
+            </div>
+          </div>
+
+          <!-- Block 2: Blue (+100 XP) -->
+          <div class="flex flex-col items-center">
+            <button type="button" id="block-2" onclick="hitQuestBlock(2, 100, this, event)"
+              class="quest-block w-full max-w-[260px] h-44 bg-sblue rounded-2xl flex flex-col items-center justify-center text-white p-4 relative overflow-hidden">
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute top-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute top-3 right-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute bottom-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/30 absolute bottom-3 right-3"></span>
+
+              <svg class="w-11 h-11 mb-1.5" viewBox="0 0 40 40" fill="none">
+                <path d="M20 4L24.5 14.2L35.5 15.5L27.2 22.8L29.5 33.8L20 28.2L10.5 33.8L12.8 22.8L4.5 15.5L15.5 14.2L20 4Z" fill="#FBD000" stroke="#181A1F" stroke-width="3.2" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-display font-bold text-xl" style="text-shadow: 2px 2px 0 #181A1F;">02 • +100 XP</span>
+              <span data-i18n="block_tap" class="font-bold text-[11px] uppercase tracking-widest bg-ink/30 px-3 py-0.5 rounded-full mt-1">Tap to Hit!</span>
+            </button>
+            <div id="perk-2" class="perk-card mt-5 w-full bg-cream/80 p-5 rounded-2xl sb-border sb-shadow-sm transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span data-i18n="b2_badge" class="text-xs font-bold uppercase tracking-wider bg-sblue text-white px-2.5 py-0.5 rounded-md border-2 border-ink">02 / CO-OP MOMENTUM</span>
+                <span id="status-2" class="text-xs font-bold text-ink/50" data-i18n="status_locked">LOCKED</span>
+              </div>
+              <h3 data-i18n="b2_title" class="font-display font-bold text-xl mb-1">Red &amp; Blue Block Path</h3>
+              <p data-i18n="b2_desc" class="text-sm text-ink/80">
+                Team up on the red-and-blue campus block path for co-op puzzle relays and 30-minute creative design jams.
+              </p>
+            </div>
+          </div>
+
+          <!-- Block 3: Gold with Upward Arrow (+150 XP) -->
+          <div class="flex flex-col items-center">
+            <button type="button" id="block-3" onclick="hitQuestBlock(3, 150, this, event)"
+              class="quest-block w-full max-w-[260px] h-44 bg-sgold rounded-2xl flex flex-col items-center justify-center text-ink p-4 relative overflow-hidden">
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/25 absolute top-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/25 absolute top-3 right-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/25 absolute bottom-3 left-3"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink/25 absolute bottom-3 right-3"></span>
+
+              <svg class="w-11 h-11 mb-1" viewBox="0 0 36 36" fill="none">
+                <path d="M18 29V7M18 7L8 17M18 7L28 17" stroke="#181A1F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-display font-bold text-xl">03 • +150 XP</span>
+              <span data-i18n="block_tap" class="font-bold text-[11px] uppercase tracking-widest bg-ink text-sgold px-3 py-0.5 rounded-full mt-1">Tap to Hit!</span>
+            </button>
+            <div id="perk-3" class="perk-card mt-5 w-full bg-cream/80 p-5 rounded-2xl sb-border sb-shadow-sm transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span data-i18n="b3_badge" class="text-xs font-bold uppercase tracking-wider bg-sgold text-ink px-2.5 py-0.5 rounded-md border-2 border-ink">03 / MYSTERY POWER-UP</span>
+                <span id="status-3" class="text-xs font-bold text-ink/50" data-i18n="status_locked">LOCKED</span>
+              </div>
+              <h3 data-i18n="b3_title" class="font-display font-bold text-xl mb-1">Exclusive Merch &amp; Coffee Perks</h3>
+              <p data-i18n="b3_desc" class="text-sm text-ink/80">
+                Hit the golden arrow block to unlock exclusive SUPER BLOCK campus merch, holographic stickers, and free coffee perks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Clear Bonus Banner (Hidden until 3/3) -->
+        <div id="stage-clear-banner" class="hidden max-w-2xl mx-auto bg-sgold p-6 rounded-2xl sb-border sb-shadow text-center">
+          <div data-i18n="stage_clear_badge" class="inline-block bg-ink text-sgold font-display font-bold text-sm uppercase tracking-widest px-4 py-1 rounded-full mb-2">
+            ★ STAGE CLEAR! (+100 BONUS XP) ★
+          </div>
+          <h3 data-i18n="stage_clear_title" class="font-display font-bold text-2xl sm:text-3xl text-ink mb-2">
+            Secret Perk Unlocked: VIP Espresso Shot!
+          </h3>
+          <p data-i18n-html="stage_clear_desc" class="text-sm sm:text-base font-medium text-ink/90">
+            Show your Digital Player Pass at the <strong>Student Hub Coffee Bar</strong> with code <code class="bg-white px-2 py-0.5 rounded border-2 border-ink font-bold">LEVELUP2026</code> for a free double-shot upgrade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PROMO VIDEO SHOWCASE SECTION (CLEAN UI + MUTED AUTOPLAY)
+         ========================================================= -->
+    <section id="promo" class="py-16 sm:py-20 px-4 sm:px-6 border-t-[3px] border-ink">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span data-i18n="video_kicker" class="inline-block bg-sred text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-lg sb-border sb-shadow-sm mb-3">
+              Official Promo
+            </span>
+            <h2 data-i18n="video_title" class="font-display font-bold text-3xl sm:text-4xl text-ink">
+              Official 35s Promo Video
+            </h2>
+          </div>
+
+          <!-- Load Local MP4 Button -->
+          <div class="flex items-center gap-3">
+            <label for="mp4-upload" class="sb-btn bg-sblue text-white font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl inline-flex items-center gap-2">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="video_load_btn">Load Local MP4</span>
+            </label>
+            <input id="mp4-upload" type="file" accept="video/mp4" class="hidden" />
+            <button id="reset-storyboard-btn" type="button" data-i18n="video_back_btn" class="hidden sb-btn bg-white text-ink font-bold text-sm px-4 py-2.5 rounded-xl">
+              Back to Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- 16:9 Showcase Container -->
+        <div class="bg-cream rounded-3xl sb-border sb-shadow-lg overflow-hidden">
+          <!-- Minimalist Dark Window Top Bar -->
+          <div class="bg-ink text-cream px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-bold tracking-wider">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full bg-sred inline-block shrink-0"></span>
+              <span class="w-3 h-3 rounded-full bg-sgold inline-block shrink-0"></span>
+              <span class="w-3 h-3 rounded-full bg-sblue inline-block shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- 16:9 Aspect Ratio Stage -->
+          <div class="relative aspect-video w-full bg-cream overflow-hidden">
+            <!-- Auto-Embedded Local Video Player (Strictly Muted & Looping by Default) -->
+            <video id="promoVideo" src="26204790_SuperBlock_PromoVideo.mp4" autoplay muted loop playsinline controls preload="auto" class="hidden w-full h-full object-contain bg-ink"></video>
+
+            <!-- Default 5-Beat Animated SVG Storyboard Preview (Automatic Fallback) -->
+            <div id="storyboard-container" class="w-full h-full relative">
+              <!-- Bilingual Caption Pill Overlay -->
+              <div class="absolute top-3 left-3 sm:top-5 sm:left-5 z-10 bg-ink text-sgold px-3 sm:px-4 py-1.5 rounded-xl sb-border font-display font-bold text-xs sm:text-sm tracking-wide">
+                <span id="storyboard-caption">BEAT 1 • 0:00–0:04 DESK FATIGUE</span>
+              </div>
+
+              <!-- Beat 1: Desk Fatigue -->
+              <div class="storyboard-scene active w-full h-full" data-beat="0">
+                <svg class="w-full h-full" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="450" fill="#FAF8F2"/>
+                  <rect x="260" y="0" width="540" height="310" fill="#E5E4DF"/>
+                  <rect x="180" y="300" width="520" height="22" fill="#D5D4CE" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M510 300L540 215H670L640 300H510Z" fill="#2B2E38" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M535 280L570 250L605 268L645 235" stroke="#049CD8" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="370" cy="210" r="36" fill="#F2B89B" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M336 200C336 175 358 164 380 168C402 172 412 190 406 208C392 196 360 192 336 200Z" fill="#181A1F"/>
+                  <path d="M358 214H368M380 214H390M366 228C372 224 380 224 386 228" stroke="#181A1F" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M310 300C310 255 340 242 375 242C410 242 430 262 435 300H310Z" fill="#FFFFFF" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="445" y="160" width="38" height="30" rx="6" fill="#E52521" stroke="#181A1F" stroke-width="3"/>
+                  <text x="464" y="181" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="18">!</text>
+                  <rect x="492" y="132" width="38" height="30" rx="6" fill="#049CD8" stroke="#181A1F" stroke-width="3"/>
+                  <text x="511" y="153" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="16">99+</text>
+                </svg>
+              </div>
+
+              <!-- Beat 2: Upward Jump -->
+              <div class="storyboard-scene w-full h-full" data-beat="1">
+                <svg class="w-full h-full" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="450" fill="#FAF8F2"/>
+                  <rect x="355" y="65" width="90" height="90" rx="14" fill="#FBD000" stroke="#181A1F" stroke-width="4.5"/>
+                  <path d="M400 132V88M400 88L378 110M400 88L422 110" stroke="#181A1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M330 80L300 65M470 80L500 65M325 130L290 140M475 130L510 140" stroke="#FBD000" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="435" cy="215" r="28" fill="#F2B89B" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M412 204C415 184 445 180 460 196" fill="#181A1F" stroke="#181A1F" stroke-width="3"/>
+                  <path d="M400 245L455 245L465 310L410 310Z" fill="#FFFFFF" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M402 252L362 175" stroke="#181A1F" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M415 310L365 355M455 310L510 340" stroke="#181A1F" stroke-width="12" stroke-linecap="round"/>
+                  <rect x="120" y="385" width="120" height="28" rx="4" fill="#049CD8" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="275" y="365" width="120" height="28" rx="4" fill="#E52521" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="430" y="385" width="120" height="28" rx="4" fill="#049CD8" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="585" y="365" width="120" height="28" rx="4" fill="#E52521" stroke="#181A1F" stroke-width="4"/>
+                </svg>
+              </div>
+
+              <!-- Beat 3: Block Run -->
+              <div class="storyboard-scene w-full h-full" data-beat="2">
+                <svg class="w-full h-full" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="450" fill="#FAF8F2"/>
+                  <polygon points="40,420 200,350 320,350 180,420" fill="#049CD8" stroke="#181A1F" stroke-width="4"/>
+                  <polygon points="200,350 350,300 460,300 320,350" fill="#E52521" stroke="#181A1F" stroke-width="4"/>
+                  <polygon points="350,300 490,260 585,260 460,300" fill="#049CD8" stroke="#181A1F" stroke-width="4"/>
+                  <polygon points="490,260 620,230 700,230 585,260" fill="#E52521" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="440" y="100" width="66" height="66" rx="10" fill="#FBD000" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M473 148V116M473 116L458 131M473 116L488 131" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round"/>
+                  <rect x="575" y="135" width="52" height="52" rx="8" fill="#FBD000" stroke="#181A1F" stroke-width="3.5"/>
+                  <path d="M601 173V148M601 148L590 159M601 148L612 159" stroke="#181A1F" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="270" cy="180" r="28" fill="#F2B89B" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="242" y="212" width="56" height="68" rx="12" fill="#FFFFFF" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M256 280L215 335M286 280L335 320" stroke="#181A1F" stroke-width="12" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <!-- Beat 4: Celebration -->
+              <div class="storyboard-scene w-full h-full" data-beat="3">
+                <svg class="w-full h-full" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="450" fill="#FAF8F2"/>
+                  <rect x="290" y="320" width="220" height="130" fill="#049CD8" stroke="#181A1F" stroke-width="4.5"/>
+                  <rect x="170" y="365" width="120" height="85" fill="#E52521" stroke="#181A1F" stroke-width="4.5"/>
+                  <rect x="510" y="350" width="120" height="100" fill="#E52521" stroke="#181A1F" stroke-width="4.5"/>
+                  <circle cx="400" cy="185" r="30" fill="#F2B89B" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="370" y="218" width="60" height="72" rx="10" fill="#FFFFFF" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M370 228L325 162M430 228L475 162" stroke="#181A1F" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M385 290V320M415 290V320" stroke="#181A1F" stroke-width="12" stroke-linecap="round"/>
+                  <rect x="240" y="130" width="20" height="12" transform="rotate(-25 240 130)" fill="#E52521" stroke="#181A1F" stroke-width="2.5"/>
+                  <rect x="540" y="120" width="20" height="12" transform="rotate(20 540 120)" fill="#049CD8" stroke="#181A1F" stroke-width="2.5"/>
+                  <rect x="368" y="80" width="64" height="64" rx="10" fill="#FBD000" stroke="#181A1F" stroke-width="4"/>
+                  <path d="M400 126V98M400 98L388 110M400 98L412 110" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <!-- Beat 5: Campus Walk & End Card -->
+              <div class="storyboard-scene w-full h-full" data-beat="4">
+                <svg class="w-full h-full" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="450" fill="#FAF8F2"/>
+                  <rect x="352" y="70" width="48" height="48" rx="8" fill="#E52521" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="400" y="70" width="48" height="48" rx="8" fill="#049CD8" stroke="#181A1F" stroke-width="4"/>
+                  <rect x="376" y="42" width="48" height="48" rx="8" fill="#FBD000" stroke="#181A1F" stroke-width="4"/>
+                  <text x="400" y="218" text-anchor="middle" fill="#E52521" stroke="#181A1F" stroke-width="3" font-family="Fredoka" font-weight="700" font-size="78">SUPER BLOCK</text>
+                  <text x="400" y="268" text-anchor="middle" fill="#181A1F" font-family="Space Grotesk" font-weight="700" font-size="28">Level Up Your Daily Grind</text>
+                  <rect x="145" y="305" width="510" height="54" rx="12" fill="#FFFFFF" stroke="#181A1F" stroke-width="4"/>
+                  <text x="400" y="339" text-anchor="middle" fill="#181A1F" font-family="Space Grotesk" font-weight="700" font-size="20">Dec 12–13, 2026 • Student Hub, Hong Kong • @SUPERBLOCK.HK</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Storyboard Controls Bar -->
+          <div id="storyboard-controls" class="bg-white border-t-[3px] border-ink px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="sb-play-toggle" type="button" class="sb-btn bg-sgold text-ink font-bold text-xs sm:text-sm px-4 py-1.5 rounded-lg">
+                ⏸ Pause Preview
+              </button>
+              <button id="sb-next-btn" type="button" data-i18n="sb_next" class="sb-btn bg-cream text-ink font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg">
+                Next Beat →
+              </button>
+            </div>
+            <!-- 5 Beat Dots -->
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="setStoryboardBeat(0)" class="beat-dot w-7 h-3 rounded-full bg-sred border-2 border-ink transition-all" aria-label="Beat 1"></button>
+              <button type="button" onclick="setStoryboardBeat(1)" class="beat-dot w-3 h-3 rounded-full bg-cream border-2 border-ink transition-all" aria-label="Beat 2"></button>
+              <button type="button" onclick="setStoryboardBeat(2)" class="beat-dot w-3 h-3 rounded-full bg-cream border-2 border-ink transition-all" aria-label="Beat 3"></button>
+              <button type="button" onclick="setStoryboardBeat(3)" class="beat-dot w-3 h-3 rounded-full bg-cream border-2 border-ink transition-all" aria-label="Beat 4"></button>
+              <button type="button" onclick="setStoryboardBeat(4)" class="beat-dot w-3 h-3 rounded-full bg-cream border-2 border-ink transition-all" aria-label="Beat 5"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. TABBED EVENT SCHEDULE SECTION
+         ========================================================= -->
+    <section id="schedule" class="py-16 sm:py-20 px-4 sm:px-6 border-t-[3px] border-ink bg-white/60">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <span data-i18n="sched_kicker" class="inline-block bg-sgold text-ink text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-lg sb-border sb-shadow-sm mb-3">
+            Student Hub, Hong Kong
+          </span>
+          <h2 data-i18n="sched_title" class="font-display font-bold text-3xl sm:text-5xl text-ink mb-2">
+            Event Schedule &amp; Quests
+          </h2>
+          <p data-i18n="sched_subtitle" class="text-ink/75 font-medium">
+            Two packed days of challenges, workshops, and coffee power-ups.
+          </p>
+        </div>
+
+        <!-- Day Switcher Tabs -->
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+          <button id="tab-day1" type="button" onclick="switchScheduleDay(1)"
+            data-i18n="tab_day1"
+            class="sb-btn bg-sred text-white font-display font-bold text-sm sm:text-base px-6 py-3 rounded-2xl">
+            WORLD 1-1 • DEC 12 (Kickoff &amp; Solo Sprint)
+          </button>
+          <button id="tab-day2" type="button" onclick="switchScheduleDay(2)"
+            data-i18n="tab_day2"
+            class="sb-btn bg-white text-ink font-display font-bold text-sm sm:text-base px-6 py-3 rounded-2xl">
+            WORLD 1-2 • DEC 13 (Co-Op Finals &amp; Boss Stage)
+          </button>
+        </div>
+
+        <!-- Day 1 Timeline -->
+        <div id="schedule-day1" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">11:00 – 12:30</span>
+              <span data-i18n="d1_loc1" class="text-xs font-bold uppercase bg-sgold text-ink px-2.5 py-0.5 rounded-md border-2 border-ink">Atrium Coffee Bar</span>
+            </div>
+            <h3 data-i18n="d1_t1" class="font-display font-bold text-xl mb-1">World 1-1 Check-In &amp; Starter Espresso</h3>
+            <p data-i18n="d1_p1" class="text-sm text-ink/80">Grab your physical quest wristband, free artisan coffee, and warm up at the Student Hub Atrium Arcade Wall.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">13:00 – 15:00</span>
+              <span data-i18n="d1_loc2" class="text-xs font-bold uppercase bg-sred text-white px-2.5 py-0.5 rounded-md border-2 border-ink">Main Plaza</span>
+            </div>
+            <h3 data-i18n="d1_t2" class="font-display font-bold text-xl mb-1">Solo Sprint: Break the Slump Relay</h3>
+            <p data-i18n="d1_p2" class="text-sm text-ink/80">Fast-paced 60-second physical &amp; logic checkpoints across the Student Hub plaza. Clear all 4 blocks to earn stamp badges.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">15:30 – 17:30</span>
+              <span data-i18n="d1_loc3" class="text-xs font-bold uppercase bg-sblue text-white px-2.5 py-0.5 rounded-md border-2 border-ink">Maker Lab 2/F</span>
+            </div>
+            <h3 data-i18n="d1_t3" class="font-display font-bold text-xl mb-1">Co-Op Mini Design Jam</h3>
+            <p data-i18n="d1_p3" class="text-sm text-ink/80">Team up with students from different faculties to prototype playful Mario-inspired campus hacks in 90 minutes.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">18:00 – 19:30</span>
+              <span data-i18n="d1_loc4" class="text-xs font-bold uppercase bg-sgold text-ink px-2.5 py-0.5 rounded-md border-2 border-ink">Lounge Stage</span>
+            </div>
+            <h3 data-i18n="d1_t4" class="font-display font-bold text-xl mb-1">Retro Synth Beats &amp; Sticker Swap</h3>
+            <p data-i18n="d1_p4" class="text-sm text-ink/80">Live 8-bit chiptune DJ set, snack bar, and limited-edition SUPER BLOCK holographic sticker trading.</p>
+          </div>
+        </div>
+
+        <!-- Day 2 Timeline (Hidden by default) -->
+        <div id="schedule-day2" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">11:30 – 13:00</span>
+              <span data-i18n="d2_loc1" class="text-xs font-bold uppercase bg-sgold text-ink px-2.5 py-0.5 rounded-md border-2 border-ink">Atrium Coffee Bar</span>
+            </div>
+            <h3 data-i18n="d2_t1" class="font-display font-bold text-xl mb-1">World 1-2 Morning Boost &amp; Study Sprint</h3>
+            <p data-i18n="d2_p1" class="text-sm text-ink/80">25-minute Pomodoro power sessions paired with iced pour-over refills and ambient retro-synth playlists.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">13:30 – 15:30</span>
+              <span data-i18n="d2_loc2" class="text-xs font-bold uppercase bg-sblue text-white px-2.5 py-0.5 rounded-md border-2 border-ink">Campus Block Path</span>
+            </div>
+            <h3 data-i18n="d2_t2" class="font-display font-bold text-xl mb-1">Co-Op Finals: Momentum Speedrun</h3>
+            <p data-i18n="d2_p2" class="text-sm text-ink/80">Campus-wide team scavenger quest unlocking hidden golden arrow blocks around Student Hub.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">16:00 – 17:30</span>
+              <span data-i18n="d2_loc3" class="text-xs font-bold uppercase bg-sred text-white px-2.5 py-0.5 rounded-md border-2 border-ink">Main Stage</span>
+            </div>
+            <h3 data-i18n="d2_t3" class="font-display font-bold text-xl mb-1">Boss Stage Leaderboard &amp; Live Pitch</h3>
+            <p data-i18n="d2_p3" class="text-sm text-ink/80">Top squads present their creative sprints on the main stage for instant crowd voting and bonus XP.</p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl sb-border sb-shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-sm bg-ink text-cream px-3 py-0.5 rounded-lg">17:30 – 19:00</span>
+              <span data-i18n="d2_loc4" class="text-xs font-bold uppercase bg-sgold text-ink px-2.5 py-0.5 rounded-md border-2 border-ink">Student Hub Arch</span>
+            </div>
+            <h3 data-i18n="d2_t4" class="font-display font-bold text-xl mb-1">Grand Raffle &amp; Stage Clear Celebration</h3>
+            <p data-i18n="d2_p4" class="text-sm text-ink/80">Confetti finale, grand prize draw, and group photo at the Student Hub Arch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. INTERACTIVE RSVP & DIGITAL PLAYER PASS
+         ========================================================= -->
+    <section id="join" class="py-16 sm:py-24 px-4 sm:px-6 border-t-[3px] border-ink">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span data-i18n="rsvp_kicker" class="inline-block bg-sred text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-lg sb-border sb-shadow-sm mb-3">
+            Join the Quest • Free Student Entry
+          </span>
+          <h2 data-i18n="rsvp_title" class="font-display font-bold text-3xl sm:text-5xl text-ink mb-2">
+            Claim Your Digital Player Pass
+          </h2>
+          <p data-i18n-html="rsvp_subtitle" class="text-ink/75 font-medium">
+            Register below to generate your personalized <strong>SUPER BLOCK</strong> pass with your favorite Mario era and live XP score.
+          </p>
+        </div>
+
+        <!-- RSVP Form Card -->
+        <div id="rsvp-form-card" class="bg-white p-6 sm:p-8 rounded-3xl sb-border sb-shadow-lg max-w-2xl mx-auto">
+          <form id="rsvp-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-name" data-i18n="form_name_label" class="block font-display font-bold text-sm uppercase tracking-wide mb-1.5">
+                  Player Name *
+                </label>
+                <input id="student-name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="e.g. Alex Chan"
+                  class="w-full px-4 py-3 rounded-xl bg-cream sb-border font-medium focus:outline-none focus:ring-4 focus:ring-sgold/60" />
+              </div>
+
+              <div>
+                <label for="student-handle" data-i18n="form_handle_label" class="block font-display font-bold text-sm uppercase tracking-wide mb-1.5">
+                  Campus Handle / Email *
+                </label>
+                <input id="student-handle" type="text" required data-i18n-placeholder="form_handle_ph" placeholder="e.g. @alex.hk or 26204790"
+                  class="w-full px-4 py-3 rounded-xl bg-cream sb-border font-medium focus:outline-none focus:ring-4 focus:ring-sgold/60" />
+              </div>
+            </div>
+
+            <div>
+              <span data-i18n="form_era_label" class="block font-display font-bold text-sm uppercase tracking-wide mb-2">
+                Favorite Mario Era *
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="mario-era" value="era_90s" class="peer hidden" checked />
+                  <div data-i18n="era_90s" class="p-3 rounded-xl sb-border bg-cream peer-checked:bg-sred peer-checked:text-white peer-checked:shadow-[4px_4px_0_#181A1F] text-center font-bold text-xs sm:text-sm transition-all">
+                    🕹️ 90s Classic 8-Bit/16-Bit
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="mario-era" value="era_00s" class="peer hidden" />
+                  <div data-i18n="era_00s" class="p-3 rounded-xl sb-border bg-cream peer-checked:bg-sblue peer-checked:text-white peer-checked:shadow-[4px_4px_0_#181A1F] text-center font-bold text-xs sm:text-sm transition-all">
+                    ⭐ 00s DS/Wii Era
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="mario-era" value="era_modern" class="peer hidden" />
+                  <div data-i18n="era_modern" class="p-3 rounded-xl sb-border bg-cream peer-checked:bg-sgold peer-checked:text-ink peer-checked:shadow-[4px_4px_0_#181A1F] text-center font-bold text-xs sm:text-sm transition-all">
+                    🧱 Modern Revival
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="preferred-day" data-i18n="form_day_label" class="block font-display font-bold text-sm uppercase tracking-wide mb-1.5">
+                Preferred Day *
+              </label>
+              <select id="preferred-day" class="w-full px-4 py-3 rounded-xl bg-cream sb-border font-bold text-sm focus:outline-none focus:ring-4 focus:ring-sgold/60">
+                <option value="day_opt1" data-i18n="day_opt1">WORLD 1-1 — Dec 12 (Kickoff &amp; Solo Sprint)</option>
+                <option value="day_opt2" data-i18n="day_opt2">WORLD 1-2 — Dec 13 (Co-Op Finals &amp; Boss Stage)</option>
+                <option value="day_opt3" data-i18n="day_opt3">Both Days — Dec 12–13 (Full Weekend Pass)</option>
+              </select>
+            </div>
+
+            <button type="submit" data-i18n="form_submit_btn" class="sb-btn w-full bg-sred text-white font-display font-bold text-lg py-4 rounded-2xl mt-2">
+              Generate My SUPER BLOCK Pass ★
+            </button>
+          </form>
+        </div>
+
+        <!-- Generated Digital Player Pass Card (Hidden until submit) -->
+        <div id="player-pass-wrapper" class="hidden max-w-2xl mx-auto">
+          <div class="bg-cream rounded-3xl sb-border sb-shadow-lg overflow-hidden">
+            <!-- Pass Header Strip -->
+            <div class="bg-sred text-white px-6 py-4 border-b-[3px] border-ink flex items-center justify-between gap-2">
+              <div>
+                <span data-i18n="pass_sub" class="text-[11px] font-bold uppercase tracking-widest text-sgold block">90s/00s Super Mario Bros. Revival Credential</span>
+                <h3 data-i18n="pass_title" class="font-display font-bold text-2xl sm:text-3xl tracking-tight">SUPER BLOCK PLAYER PASS</h3>
+              </div>
+              <div class="bg-sgold text-ink px-3 py-1.5 rounded-xl sb-border font-display font-bold text-sm sm:text-base shrink-0">
+                <span id="pass-xp">0</span> XP
+              </div>
+            </div>
+
+            <!-- Pass Body -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+              <div class="sm:col-span-2 space-y-3">
+                <div>
+                  <span data-i18n="pass_name_lbl" class="text-xs font-bold uppercase text-ink/60 block">Player Name</span>
+                  <span id="pass-name" class="font-display font-bold text-2xl sm:text-3xl text-ink">Alex Chan</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <div class="bg-white px-3 py-1.5 rounded-xl sb-border text-xs sm:text-sm font-bold">
+                    <span data-i18n="pass_handle_lbl">Handle:</span> <span id="pass-handle">@alex.hk</span>
+                  </div>
+                  <div class="bg-sgold px-3 py-1.5 rounded-xl sb-border text-xs sm:text-sm font-bold">
+                    <span id="pass-era">🕹️ 90s Classic 8-Bit/16-Bit</span>
+                  </div>
+                  <div class="bg-sblue text-white px-3 py-1.5 rounded-xl sb-border text-xs sm:text-sm font-bold">
+                    <span id="pass-day">WORLD 1-1 — Dec 12</span>
+                  </div>
+                </div>
+                <div class="pt-2 text-xs sm:text-sm font-bold text-ink/80 space-y-1">
+                  <p>📅 <span data-i18n="event_strip_date">DEC 12–13, 2026</span></p>
+                  <p>📍 <span data-i18n="event_strip_venue">STUDENT HUB, HONG KONG</span></p>
+                  <p>📱 @SUPERBLOCK.HK</p>
+                </div>
+              </div>
+
+              <!-- Stylized Arcade QR / Badge Block -->
+              <div class="flex flex-col items-center justify-center bg-white p-4 rounded-2xl sb-border sb-shadow-sm">
+                <svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
+                  <rect width="100" height="100" rx="8" fill="#FAF8F2"/>
+                  <rect x="10" y="10" width="28" height="28" fill="#E52521" stroke="#181A1F" stroke-width="3"/>
+                  <rect x="62" y="10" width="28" height="28" fill="#049CD8" stroke="#181A1F" stroke-width="3"/>
+                  <rect x="10" y="62" width="28" height="28" fill="#FBD000" stroke="#181A1F" stroke-width="3"/>
+                  <rect x="46" y="46" width="14" height="14" fill="#181A1F"/>
+                  <rect x="66" y="66" width="24" height="24" fill="#181A1F"/>
+                  <rect x="46" y="16" width="10" height="10" fill="#181A1F"/>
+                  <rect x="16" y="46" width="10" height="10" fill="#181A1F"/>
+                </svg>
+                <span data-i18n="pass_scan" class="mt-2 text-[11px] font-bold uppercase tracking-widest text-ink">Scan at Gate</span>
+              </div>
+            </div>
+
+            <!-- Pass Footer Actions -->
+            <div class="bg-white border-t-[3px] border-ink px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <span id="copy-feedback" data-i18n="pass_confirmed" class="text-xs font-bold text-sblue uppercase tracking-wider">✓ Pass Confirmed — See You There!</span>
+              <div class="flex items-center gap-2">
+                <button id="copy-pass-btn" type="button" data-i18n="pass_copy_btn" class="sb-btn bg-sgold text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+                  Copy Pass Summary
+                </button>
+                <button id="edit-pass-btn" type="button" data-i18n="pass_edit_btn" class="sb-btn bg-cream text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+                  Edit / Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       ========================================================= -->
+  <footer class="bg-ink text-cream border-t-[3px] border-ink py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-lg sm:text-xl text-sgold">
+          SUPER BLOCK // 城市闖關計劃
+        </p>
+        <p class="text-xs sm:text-sm text-cream/90 mt-1 font-medium">
+          <span data-i18n="event_strip_date">DEC 12–13, 2026</span> • <span data-i18n="event_strip_venue">STUDENT HUB, HONG KONG</span> • @SUPERBLOCK.HK
+        </p>
+        <p data-i18n="footer_credit" class="text-[11px] sm:text-xs text-cream/65 mt-1">
+          Inspired by the 90s/00s Super Mario Bros. (孖寶兄弟) Legacy • CIS233 Integrated Campaign
+        </p>
+      </div>
+      <a href="#top" data-i18n="footer_top" class="sb-btn bg-sgold text-ink font-display font-bold text-sm px-5 py-2.5 rounded-xl shrink-0">
+        Jump to Top ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: BILINGUAL I18N, AUDIO SYNTH, XP, VIDEO, CONFETTI
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. COMPLETE BILINGUAL DICTIONARY (EN / 繁中)
+    // ---------------------------------------------------------
+    const translations = {
+      en: {
+        nav_concept: 'Concept',
+        nav_blocks: 'Blocks',
+        nav_video: 'Video',
+        nav_schedule: 'Schedule',
+        nav_pass: 'Pass',
+        sfx_on: 'SFX ON',
+        sfx_off: 'SFX OFF',
+
+        hero_badge: 'A 90s/00s SUPER MARIO BROS. REVIVAL EXPERIENCE',
+        hero_subtitle_prefix: '城市闖關計劃 — ',
+        hero_tagline: 'Level Up Your Daily Grind',
+        hero_desc: 'Reimagining the iconic 1990s/2000s <strong>Super Mario Bros. (孖寶兄弟)</strong> side-scrolling spirit as a real-life campus pop-up quest for Hong Kong university students.',
+        hero_cta_quest: 'Start the Quest',
+        hero_cta_video: 'Watch 35s Promo',
+        hero_tip: 'Tip: Tap the floating gold arrow blocks to collect +50 XP',
+        event_strip_date: 'DEC 12–13, 2026',
+        event_strip_venue: 'STUDENT HUB, HONG KONG',
+
+        concept_kicker: 'Revival Concept',
+        concept_title: 'Why Super Mario Bros. (孖寶兄弟)?',
+        concept_subtitle: 'Translating classic 1990s/2000s platformer mechanics into a tactile, stress-busting campus experience for modern Hong Kong university students.',
+        concept_c1_tag: '01 • Curiosity',
+        concept_c1_title: 'Question-Block Curiosity',
+        concept_c1_desc: 'Turning routine study days into mini surprises and instant feedback—every tap, jump, and campus checkpoint rewards curiosity with immediate delight.',
+        concept_c2_tag: '02 • Momentum',
+        concept_c2_title: 'Side-Scrolling Momentum',
+        concept_c2_desc: 'Breaking desk fatigue with forward action—translating classic World 1-1 forward movement into fun, bite-sized campus stages.',
+        concept_c3_tag: '03 • Community',
+        concept_c3_title: 'Co-Op Campus Community',
+        concept_c3_desc: 'Bringing solo gaming nostalgia into a live campus hub—earning real XP, stamps, and perks together at Student Hub, Hong Kong.',
+
+        quest_kicker: 'Interactive Stage',
+        quest_title: 'Hit the Blocks to Level Up',
+        quest_subtitle: 'Tap all 3 arcade blocks below to reveal event zones, collect XP, and unlock the Stage Clear bonus.',
+        quest_progress_label: 'Daily Grind Level-Up Progress',
+        block_tap: 'Tap to Hit!',
+        status_locked: 'LOCKED',
+        status_unlocked: 'UNLOCKED ✓',
+
+        b1_badge: '01 / BREAK THE SLUMP',
+        b1_title: '60-Second Sprint Challenge',
+        b1_desc: 'Escape the desk slump with a 60-second sprint challenge across our arcade reaction walls and movement checkpoints.',
+        b2_badge: '02 / CO-OP MOMENTUM',
+        b2_title: 'Red & Blue Block Path',
+        b2_desc: 'Team up on the red-and-blue campus block path for co-op puzzle relays and 30-minute creative design jams.',
+        b3_badge: '03 / MYSTERY POWER-UP',
+        b3_title: 'Exclusive Merch & Coffee Perks',
+        b3_desc: 'Hit the golden arrow block to unlock exclusive SUPER BLOCK campus merch, holographic stickers, and free coffee perks.',
+
+        stage_clear_badge: '★ STAGE CLEAR! (+100 BONUS XP) ★',
+        stage_clear_title: 'Secret Perk Unlocked: VIP Espresso Shot!',
+        stage_clear_desc: 'Show your Digital Player Pass at the <strong>Student Hub Coffee Bar</strong> with code <code class="bg-white px-2 py-0.5 rounded border-2 border-ink font-bold">LEVELUP2026</code> for a free double-shot upgrade.',
+
+        video_kicker: 'Official Promo',
+        video_title: 'Official 35s Promo Video',
+        video_load_btn: 'Load Local MP4',
+        video_back_btn: 'Back to Preview',
+        sb_pause: '⏸ Pause Preview',
+        sb_play: '▶ Play Preview',
+        sb_next: 'Next Beat →',
+        beats: [
+          'BEAT 1 • 0:00–0:04 DESK FATIGUE',
+          'BEAT 2 • 0:05–0:10 UPWARD JUMP',
+          'BEAT 3 • 0:11–0:15 BLOCK RUN',
+          'BEAT 4 • 0:16–0:25 CELEBRATION',
+          'BEAT 5 • 0:26–0:35 CAMPUS WALK & END CARD',
+        ],
+
+        sched_kicker: 'Student Hub, Hong Kong',
+        sched_title: 'Event Schedule & Quests',
+        sched_subtitle: 'Two packed days of challenges, workshops, and coffee power-ups.',
+        tab_day1: 'WORLD 1-1 • DEC 12 (Kickoff & Solo Sprint)',
+        tab_day2: 'WORLD 1-2 • DEC 13 (Co-Op Finals & Boss Stage)',
+
+        d1_loc1: 'Atrium Coffee Bar',
+        d1_t1: 'World 1-1 Check-In & Starter Espresso',
+        d1_p1: 'Grab your physical quest wristband, free artisan coffee, and warm up at the Student Hub Atrium Arcade Wall.',
+        d1_loc2: 'Main Plaza',
+        d1_t2: 'Solo Sprint: Break the Slump Relay',
+        d1_p2: 'Fast-paced 60-second physical & logic checkpoints across the Student Hub plaza. Clear all 4 blocks to earn stamp badges.',
+        d1_loc3: 'Maker Lab 2/F',
+        d1_t3: 'Co-Op Mini Design Jam',
+        d1_p3: 'Team up with students from different faculties to prototype playful Mario-inspired campus hacks in 90 minutes.',
+        d1_loc4: 'Lounge Stage',
+        d1_t4: 'Retro Synth Beats & Sticker Swap',
+        d1_p4: 'Live 8-bit chiptune DJ set, snack bar, and limited-edition SUPER BLOCK holographic sticker trading.',
+
+        d2_loc1: 'Atrium Coffee Bar',
+        d2_t1: 'World 1-2 Morning Boost & Study Sprint',
+        d2_p1: '25-minute Pomodoro power sessions paired with iced pour-over refills and ambient retro-synth playlists.',
+        d2_loc2: 'Campus Block Path',
+        d2_t2: 'Co-Op Finals: Momentum Speedrun',
+        d2_p2: 'Campus-wide team scavenger quest unlocking hidden golden arrow blocks around Student Hub.',
+        d2_loc3: 'Main Stage',
+        d2_t3: 'Boss Stage Leaderboard & Live Pitch',
+        d2_p3: 'Top squads present their creative sprints on the main stage for instant crowd voting and bonus XP.',
+        d2_loc4: 'Student Hub Arch',
+        d2_t4: 'Grand Raffle & Stage Clear Celebration',
+        d2_p4: 'Confetti finale, grand prize draw, and group photo at the Student Hub Arch.',
+
+        rsvp_kicker: 'Join the Quest • Free Student Entry',
+        rsvp_title: 'Claim Your Digital Player Pass',
+        rsvp_subtitle: 'Register below to generate your personalized <strong>SUPER BLOCK</strong> pass with your favorite Mario era and live XP score.',
+        form_name_label: 'Player Name *',
+        form_name_ph: 'e.g. Alex Chan',
+        form_handle_label: 'Campus Handle / Email *',
+        form_handle_ph: 'e.g. @alex.hk or 26204790',
+        form_era_label: 'Favorite Mario Era *',
+        era_90s: '🕹️ 90s Classic 8-Bit/16-Bit',
+        era_00s: '⭐ 00s DS/Wii Era',
+        era_modern: '🧱 Modern Revival',
+        form_day_label: 'Preferred Day *',
+        day_opt1: 'WORLD 1-1 — Dec 12 (Kickoff & Solo Sprint)',
+        day_opt2: 'WORLD 1-2 — Dec 13 (Co-Op Finals & Boss Stage)',
+        day_opt3: 'Both Days — Dec 12–13 (Full Weekend Pass)',
+        form_submit_btn: 'Generate My SUPER BLOCK Pass ★',
+
+        pass_sub: '90s/00s Super Mario Bros. Revival Credential',
+        pass_title: 'SUPER BLOCK PLAYER PASS',
+        pass_name_lbl: 'Player Name',
+        pass_handle_lbl: 'Handle:',
+        pass_scan: 'Scan at Gate',
+        pass_confirmed: '✓ Pass Confirmed — See You There!',
+        pass_copied: '✓ PASS SUMMARY COPIED TO CLIPBOARD!',
+        pass_copy_btn: 'Copy Pass Summary',
+        pass_edit_btn: 'Edit / Reset',
+
+        footer_credit: 'Inspired by the 90s/00s Super Mario Bros. (孖寶兄弟) Legacy • CIS233 Integrated Campaign',
+        footer_top: 'Jump to Top ↑',
+      },
+      tc: {
+        nav_concept: '復興理念',
+        nav_blocks: '互動方塊',
+        nav_video: '宣傳影片',
+        nav_schedule: '活動時間表',
+        nav_pass: '玩家通行證',
+        sfx_on: '音效 開',
+        sfx_off: '音效 關',
+
+        hero_badge: '90/00年代《孖寶兄弟》經典復興企劃',
+        hero_subtitle_prefix: '城市闖關計劃 — ',
+        hero_tagline: '打破日常倦怠，為大學生活升呢！',
+        hero_desc: '將 90/00 年代經典<strong>《孖寶兄弟》（Super Mario Bros.）</strong>的橫向卷軸闖關精神，重新演繹為專為香港大學生打造的校園實體快閃冒險。',
+        hero_cta_quest: '開始校園闖關',
+        hero_cta_video: '觀看 35 秒宣傳片',
+        hero_tip: '小提示：點擊左右漂浮的金色箭頭方塊即可賺取 +50 XP',
+        event_strip_date: '2026年12月12–13日',
+        event_strip_venue: '香港學生中心（STUDENT HUB）',
+
+        concept_kicker: '復興理念 • REVIVAL CONCEPT',
+        concept_title: '為何以《孖寶兄弟》為靈感？',
+        concept_subtitle: '將 90/00 年代經典平台遊戲機制，轉化為現代香港大學生的實體減壓互動體驗。',
+        concept_c1_tag: '01 • 好奇心',
+        concept_c1_title: '問號方塊的好奇心',
+        concept_c1_desc: '把沉悶的溫書日常變成充滿驚喜的小冒險——每一次點擊、跳躍與校園打卡，都能獲得即時的愉悅回饋。',
+        concept_c2_tag: '02 • 前進節奏',
+        concept_c2_title: '橫向卷軸的前進節奏',
+        concept_c2_desc: '以行動打破書桌疲勞——將經典 World 1-1 一路向前的節奏，轉化為輕鬆好玩的校園實體關卡。',
+        concept_c3_tag: '03 • 連線共玩',
+        concept_c3_title: '校園連線共玩體驗',
+        concept_c3_desc: '把獨自打機的懷舊回憶帶到真實校園——在香港學生中心與同學組隊賺取 XP、印章與專屬福利。',
+
+        quest_kicker: '互動關卡體驗',
+        quest_title: '頂起方塊，立即升呢！',
+        quest_subtitle: '點擊下方 3 個街機方塊以解鎖活動區域、累積 XP，全部達成更可解鎖「關卡達成」隱藏獎勵。',
+        quest_progress_label: '日常升呢闖關進度',
+        block_tap: '點擊頂起！',
+        status_locked: '未解鎖',
+        status_unlocked: '已解鎖 ✓',
+
+        b1_badge: '01 / 打破疲憊魔咒',
+        b1_title: '60 秒極速衝刺挑戰',
+        b1_desc: '逃離書桌倦怠！在街機反應牆與動態關卡展開 60 秒極速挑戰，瞬間重燃校園活力。',
+        b2_badge: '02 / 雙人連線加速',
+        b2_title: '紅藍方塊校園路徑',
+        b2_desc: '與隊友攜手踏上紅藍方塊跑道，參加雙人解謎接力賽及 30 分鐘創意設計快閃賽。',
+        b3_badge: '03 / 神秘隱藏道具',
+        b3_title: '限定周邊與免費咖啡福利',
+        b3_desc: '頂起金色箭頭方塊，解鎖 SUPER BLOCK 限定校園周邊、雷射貼紙與免費咖啡升級券。',
+
+        stage_clear_badge: '★ 關卡達成！STAGE CLEAR (+100 額外 XP) ★',
+        stage_clear_title: '隱藏獎勵已解鎖：VIP 雙份濃縮咖啡升級！',
+        stage_clear_desc: '於<strong>香港學生中心咖啡吧</strong>出示你的數位玩家通行證與兌換碼 <code class="bg-white px-2 py-0.5 rounded border-2 border-ink font-bold">LEVELUP2026</code>，即可免費升級雙份濃縮咖啡。',
+
+        video_kicker: '官方宣傳片',
+        video_title: '官方 35 秒活動宣傳片',
+        video_load_btn: '載入本機 MP4 影片',
+        video_back_btn: '返回分鏡預覽',
+        sb_pause: '⏸ 暫停預覽',
+        sb_play: '▶ 播放預覽',
+        sb_next: '下一幕 →',
+        beats: [
+          '第 1 幕 • 0:00–0:04 書桌疲憊日常',
+          '第 2 幕 • 0:05–0:10 躍起頂金方塊',
+          '第 3 幕 • 0:11–0:15 紅藍方塊奔跑',
+          '第 4 幕 • 0:16–0:25 達成關卡慶祝',
+          '第 5 幕 • 0:26–0:35 校園前進與片尾卡',
+        ],
+
+        sched_kicker: '香港學生中心 • STUDENT HUB',
+        sched_title: '兩日活動時間表與關卡',
+        sched_subtitle: '一連兩日精彩闖關挑戰、創意工作坊與咖啡能量補給站。',
+        tab_day1: 'WORLD 1-1 • 12月12日（開幕與單人衝刺）',
+        tab_day2: 'WORLD 1-2 • 12月13日（雙人決賽與終極關卡）',
+
+        d1_loc1: '中庭咖啡吧',
+        d1_t1: 'World 1-1 報到與免費手沖開局',
+        d1_p1: '領取實體闖關手帶與免費精品咖啡，在香港學生中心中庭街機牆熱身打卡。',
+        d1_loc2: '主廣場',
+        d1_t2: '單人衝刺：打破疲憊接力賽',
+        d1_p2: '橫跨學生中心廣場的 60 秒體能與邏輯快閃關卡，完成 4 個方塊即可集滿印章徽章。',
+        d1_loc3: '2/F 創客空間',
+        d1_t3: '雙人組隊迷你設計馬拉松',
+        d1_p3: '與跨學系同學組隊，在 90 分鐘內構思受《孖寶兄弟》啟發的趣味校園生活小改造。',
+        d1_loc4: '休憩舞台',
+        d1_t4: '復古 8-Bit 電音派對與貼紙交換',
+        d1_p4: '現場 8-bit 晶片音樂 DJ 演出、小食吧及 SUPER BLOCK 限定雷射貼紙交換會。',
+
+        d2_loc1: '中庭咖啡吧',
+        d2_t1: 'World 1-2 晨間充能與專注衝刺',
+        d2_p1: '25 分鐘番茄鐘專注時段，搭配冰手沖咖啡續杯與復古合成器背景音樂。',
+        d2_loc2: '校園方塊路徑',
+        d2_t2: '雙人決賽：校園尋寶極速賽',
+        d2_p2: '橫跨整個校園的團隊尋寶冒險，找出隱藏在學生中心各處的金色箭頭方塊。',
+        d2_loc3: '主舞台',
+        d2_t3: '終極關卡排行榜與現場發表',
+        d2_p3: '晉級隊伍登上主舞台發表創意成果，由現場觀眾即時投票贏取額外 XP。',
+        d2_loc4: '學生中心拱門',
+        d2_t4: '終極大抽獎與關卡達成慶典',
+        d2_p4: '彩帶齊飛的閉幕大抽獎，並在學生中心拱門留下全體玩家大合照。',
+
+        rsvp_kicker: '立即加入闖關 • 大學生免費入場',
+        rsvp_title: '領取你的數位玩家通行證',
+        rsvp_subtitle: '填寫以下資料，立即生成印有你最愛《孖寶兄弟》年代與即時 XP 分數的專屬 <strong>SUPER BLOCK</strong> 通行證。',
+        form_name_label: '玩家名稱 *',
+        form_name_ph: '例如：陳大文 / Alex Chan',
+        form_handle_label: '校園帳號 / 電郵 *',
+        form_handle_ph: '例如：@alex.hk 或 26204790',
+        form_era_label: '最愛的《孖寶兄弟》年代 *',
+        era_90s: '🕹️ 90年代 經典 8-Bit/16-Bit',
+        era_00s: '⭐ 00年代 DS/Wii 黃金時代',
+        era_modern: '🧱 現代復興世代',
+        form_day_label: '優先參加日期 *',
+        day_opt1: 'WORLD 1-1 — 12月12日（開幕與單人衝刺）',
+        day_opt2: 'WORLD 1-2 — 12月13日（雙人決賽與終極關卡）',
+        day_opt3: '兩日全勤 — 12月12–13日（完整週末通行證）',
+        form_submit_btn: '立即生成我的 SUPER BLOCK 通行證 ★',
+
+        pass_sub: '90/00年代《孖寶兄弟》經典復興企劃憑證',
+        pass_title: 'SUPER BLOCK 數位玩家通行證',
+        pass_name_lbl: '玩家名稱',
+        pass_handle_lbl: '帳號：',
+        pass_scan: '入場掃描核銷',
+        pass_confirmed: '✓ 報名已確認 — 現場見！',
+        pass_copied: '✓ 通行證摘要已複製到剪貼簿！',
+        pass_copy_btn: '複製通行證摘要',
+        pass_edit_btn: '修改 / 重設',
+
+        footer_credit: '靈感源自 90/00 年代《孖寶兄弟》經典傳承 • CIS233 整合多媒體宣傳企劃',
+        footer_top: '跳回頂部 ↑',
+      },
+    };
+
+    // ---------------------------------------------------------
+    // 2. GLOBAL STATE
+    // ---------------------------------------------------------
+    let currentLang = 'en';
+    let totalXP = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+    const hitBlocks = new Set();
+    let stageCleared = false;
+    let currentBeat = 0;
+    let storyboardPlaying = true;
+    let storyboardTimer = null;
+    let selectedEraKey = 'era_90s';
+    let selectedDayKey = 'day_opt1';
+    let videoMode = 'preview'; // 'autoload' | 'manual' | 'preview'
+    let fallbackAttempted = false;
+
+    // ---------------------------------------------------------
+    // 3. WEB AUDIO API RETRO SYNTH CHIMES
+    // ---------------------------------------------------------
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (err) {
+        // Ignore audio init errors
+      }
+    }
+
+    function playTone(freq, duration = 0.12, type = 'square', delay = 0, volume = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (err) {
+        // Ignore audio errors
+      }
+    }
+
+    function playCoinChime() {
+      playTone(987.77, 0.08, 'square', 0, 0.07);
+      playTone(1318.51, 0.18, 'square', 0.07, 0.07);
+    }
+
+    function playVictoryFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.18, 'triangle', i * 0.09, 0.12));
+    }
+
+    // Sound Toggle Button
+    const soundToggleBtn = document.getElementById('sound-toggle');
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      const t = translations[currentLang];
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? t.sfx_on : t.sfx_off;
+      if (soundEnabled) playCoinChime();
+    });
+
+    // ---------------------------------------------------------
+    // 4. LANGUAGE SWITCHER LOGIC (EN / 繁中)
+    // ---------------------------------------------------------
+    function setLanguage(lang, playBlip = false) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      const t = translations[lang];
+
+      // Update HTML lang attribute
+      document.documentElement.lang = lang === 'tc' ? 'zh-Hant' : 'en';
+
+      // Save preference safely
+      try {
+        localStorage.setItem('superblock_lang', lang);
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+
+      // Toggle button visual state
+      const btnEn = document.getElementById('lang-en');
+      const btnTc = document.getElementById('lang-tc');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-ink text-sgold cursor-pointer';
+        btnTc.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-white text-ink border-l-[3px] border-ink cursor-pointer';
+      } else {
+        btnEn.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-white text-ink cursor-pointer';
+        btnTc.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-display font-bold transition-colors bg-ink text-sgold border-l-[3px] border-ink cursor-pointer';
+      }
+
+      // Translate all plain text nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Translate HTML nodes
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      // Translate input placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+
+      // Update dynamic elements that depend on current state
+      document.getElementById('sound-label').textContent = soundEnabled ? t.sfx_on : t.sfx_off;
+      document.getElementById('sb-play-toggle').textContent = storyboardPlaying ? t.sb_pause : t.sb_play;
+      document.getElementById('storyboard-caption').textContent = t.beats[currentBeat];
+
+      [1, 2, 3].forEach((id) => {
+        const statusEl = document.getElementById(`status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = hitBlocks.has(id) ? t.status_unlocked : t.status_locked;
+        }
+      });
+
+      // Update generated pass labels if already visible
+      const passEra = document.getElementById('pass-era');
+      const passDay = document.getElementById('pass-day');
+      if (passEra && t[selectedEraKey]) passEra.textContent = t[selectedEraKey];
+      if (passDay && t[selectedDayKey]) passDay.textContent = t[selectedDayKey];
+
+      if (playBlip) {
+        playTone(lang === 'tc' ? 740 : 622, 0.06, 'square', 0, 0.05);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. XP COUNTER & FLOATING PARTICLES
+    // ---------------------------------------------------------
+    function addXP(amount, clientX, clientY) {
+      totalXP += amount;
+      const xpCounter = document.getElementById('xp-counter');
+      const xpBadge = document.getElementById('xp-badge');
+      const passXp = document.getElementById('pass-xp');
+
+      xpCounter.textContent = totalXP;
+      if (passXp) passXp.textContent = totalXP;
+
+      xpBadge.style.transform = 'scale(1.14)';
+      setTimeout(() => (xpBadge.style.transform = 'scale(1)'), 150);
+
+      if (typeof clientX === 'number' && typeof clientY === 'number') {
+        const pop = document.createElement('div');
+        pop.className = 'xp-pop';
+        pop.textContent = `+${amount} XP`;
+        pop.style.left = `${clientX}px`;
+        pop.style.top = `${clientY - 12}px`;
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 880);
+        spawnStarBurst(clientX, clientY);
+      }
+    }
+
+    function spawnStarBurst(x, y) {
+      const colors = ['#E52521', '#049CD8', '#FBD000'];
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+        const dist = 42 + Math.random() * 34;
+        const star = document.createElement('div');
+        star.className = 'star-particle';
+        star.style.left = `${x}px`;
+        star.style.top = `${y}px`;
+        star.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        star.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        const color = colors[i % colors.length];
+        star.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="${color}" stroke="#181A1F" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>`;
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 680);
+      }
+    }
+
+    function bumpHeroBlock(el, event) {
+      el.classList.remove('animate-bump');
+      void el.offsetWidth;
+      el.classList.add('animate-bump');
+      playCoinChime();
+
+      const rect = el.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      addXP(50, x, y);
+    }
+
+    // ---------------------------------------------------------
+    // 6. INTERACTIVE 3-BLOCK CHALLENGE
+    // ---------------------------------------------------------
+    function hitQuestBlock(id, firstHitXP, el, event) {
+      el.classList.remove('animate-bump');
+      void el.offsetWidth;
+      el.classList.add('animate-bump');
+      playCoinChime();
+
+      const rect = el.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+
+      const isFirstHit = !hitBlocks.has(id);
+      hitBlocks.add(id);
+      addXP(isFirstHit ? firstHitXP : 10, x, y);
+
+      const perkCard = document.getElementById(`perk-${id}`);
+      const statusBadge = document.getElementById(`status-${id}`);
+      if (perkCard) {
+        perkCard.classList.add('unlocked');
+        perkCard.style.boxShadow = '6px 6px 0px #181A1F';
+      }
+      if (statusBadge) {
+        statusBadge.textContent = translations[currentLang].status_unlocked;
+        statusBadge.classList.remove('text-ink/50');
+        statusBadge.classList.add('text-sblue');
+      }
+
+      const count = hitBlocks.size;
+      document.getElementById('progress-text').textContent = `${count} / 3`;
+      document.getElementById('progress-fill').style.width = `${(count / 3) * 100}%`;
+
+      if (count === 3 && !stageCleared) {
+        stageCleared = true;
+        setTimeout(() => {
+          playVictoryFanfare();
+          addXP(100, window.innerWidth / 2, window.innerHeight / 2);
+          document.getElementById('stage-clear-banner').classList.remove('hidden');
+          launchConfetti(110);
+        }, 320);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 7. PROMO VIDEO SHOWCASE (STRICTLY MUTED AUTOPLAY + FALLBACK)
+    // ---------------------------------------------------------
+    const scenes = document.querySelectorAll('.storyboard-scene');
+    const beatDots = document.querySelectorAll('.beat-dot');
+    const playToggleBtn = document.getElementById('sb-play-toggle');
+    const nextBeatBtn = document.getElementById('sb-next-btn');
+
+    const mp4Upload = document.getElementById('mp4-upload');
+    const promoVideo = document.getElementById('promoVideo');
+    const storyboardContainer = document.getElementById('storyboard-container');
+    const storyboardControls = document.getElementById('storyboard-controls');
+    const resetStoryboardBtn = document.getElementById('reset-storyboard-btn');
+
+    // Enforce muted & looping immediately on script load
+    promoVideo.defaultMuted = true;
+    promoVideo.muted = true;
+    promoVideo.loop = true;
+
+    function setStoryboardBeat(index) {
+      currentBeat = index % scenes.length;
+      scenes.forEach((s, i) => s.classList.toggle('active', i === currentBeat));
+      beatDots.forEach((d, i) => {
+        if (i === currentBeat) {
+          d.classList.add('w-7', 'bg-sred');
+          d.classList.remove('w-3', 'bg-cream');
+        } else {
+          d.classList.remove('w-7', 'bg-sred');
+          d.classList.add('w-3', 'bg-cream');
+        }
+      });
+      document.getElementById('storyboard-caption').textContent = translations[currentLang].beats[currentBeat];
+    }
+
+    function startStoryboardLoop() {
+      if (storyboardTimer) clearInterval(storyboardTimer);
+      storyboardTimer = setInterval(() => {
+        if (storyboardPlaying) setStoryboardBeat(currentBeat + 1);
+      }, 2800);
+    }
+
+    playToggleBtn.addEventListener('click', () => {
+      storyboardPlaying = !storyboardPlaying;
+      const t = translations[currentLang];
+      playToggleBtn.textContent = storyboardPlaying ? t.sb_pause : t.sb_play;
+    });
+
+    nextBeatBtn.addEventListener('click', () => {
+      setStoryboardBeat(currentBeat + 1);
+      playTone(660, 0.06, 'square', 0, 0.05);
+    });
+
+    startStoryboardLoop();
+
+    function showVideoPlayer(mode) {
+      videoMode = mode;
+      promoVideo.defaultMuted = true;
+      promoVideo.muted = true;
+      promoVideo.loop = true;
+      promoVideo.classList.remove('hidden');
+      storyboardContainer.classList.add('hidden');
+      storyboardControls.classList.add('hidden');
+      resetStoryboardBtn.classList.remove('hidden');
+      storyboardPlaying = false;
+      promoVideo.play().catch(() => {});
+    }
+
+    function showStoryboardFallback() {
+      videoMode = 'preview';
+      promoVideo.pause();
+      promoVideo.classList.add('hidden');
+      storyboardContainer.classList.remove('hidden');
+      storyboardControls.classList.remove('hidden');
+      resetStoryboardBtn.classList.add('hidden');
+      storyboardPlaying = true;
+      playToggleBtn.textContent = translations[currentLang].sb_pause;
+    }
+
+    // Automatically display & play muted video if found in the same folder
+    promoVideo.addEventListener('loadedmetadata', () => {
+      if (videoMode !== 'manual') {
+        showVideoPlayer('autoload');
+      }
+    });
+
+    promoVideo.addEventListener('canplay', () => {
+      if (videoMode !== 'manual' && promoVideo.classList.contains('hidden')) {
+        showVideoPlayer('autoload');
+      }
+    });
+
+    // Smart two-step fallback: 26204790_SuperBlock_PromoVideo.mp4 -> video_1.mp4 -> SVG Storyboard
+    promoVideo.addEventListener('error', () => {
+      if (videoMode === 'manual') return;
+      if (!fallbackAttempted) {
+        fallbackAttempted = true;
+        promoVideo.defaultMuted = true;
+        promoVideo.muted = true;
+        promoVideo.loop = true;
+        promoVideo.src = 'video_1.mp4';
+        promoVideo.load();
+      } else {
+        showStoryboardFallback();
+      }
+    });
+
+    // Manual local MP4 loader (strictly muted & looping by default)
+    mp4Upload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      promoVideo.defaultMuted = true;
+      promoVideo.muted = true;
+      promoVideo.loop = true;
+      promoVideo.src = url;
+      showVideoPlayer('manual');
+      promoVideo.play().catch(() => {});
+    });
+
+    resetStoryboardBtn.addEventListener('click', () => {
+      showStoryboardFallback();
+    });
+
+    // ---------------------------------------------------------
+    // 8. EVENT SCHEDULE DAY SWITCHER
+    // ---------------------------------------------------------
+    function switchScheduleDay(day) {
+      const day1El = document.getElementById('schedule-day1');
+      const day2El = document.getElementById('schedule-day2');
+      const tab1 = document.getElementById('tab-day1');
+      const tab2 = document.getElementById('tab-day2');
+
+      playTone(day === 1 ? 587.33 : 659.25, 0.07, 'triangle', 0, 0.06);
+
+      if (day === 1) {
+        day1El.classList.remove('hidden');
+        day2El.classList.add('hidden');
+        tab1.classList.add('bg-sred', 'text-white');
+        tab1.classList.remove('bg-white', 'text-ink');
+        tab2.classList.add('bg-white', 'text-ink');
+        tab2.classList.remove('bg-sblue', 'text-white');
+      } else {
+        day1El.classList.add('hidden');
+        day2El.classList.remove('hidden');
+        tab2.classList.add('bg-sblue', 'text-white');
+        tab2.classList.remove('bg-white', 'text-ink');
+        tab1.classList.add('bg-white', 'text-ink');
+        tab1.classList.remove('bg-sred', 'text-white');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 9. INTERACTIVE RSVP & DIGITAL PLAYER PASS
+    // ---------------------------------------------------------
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpFormCard = document.getElementById('rsvp-form-card');
+    const playerPassWrapper = document.getElementById('player-pass-wrapper');
+    const editPassBtn = document.getElementById('edit-pass-btn');
+    const copyPassBtn = document.getElementById('copy-pass-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const handle = document.getElementById('student-handle').value.trim();
+      const eraInput = document.querySelector('input[name="mario-era"]:checked');
+      selectedEraKey = eraInput ? eraInput.value : 'era_90s';
+      selectedDayKey = document.getElementById('preferred-day').value;
+
+      if (!name || !handle) return;
+
+      const t = translations[currentLang];
+      document.getElementById('pass-name').textContent = name;
+      document.getElementById('pass-handle').textContent = handle;
+      document.getElementById('pass-era').textContent = t[selectedEraKey];
+      document.getElementById('pass-day').textContent = t[selectedDayKey];
+
+      addXP(50, window.innerWidth / 2, window.innerHeight / 2);
+      document.getElementById('pass-xp').textContent = totalXP;
+
+      rsvpFormCard.classList.add('hidden');
+      playerPassWrapper.classList.remove('hidden');
+
+      playVictoryFanfare();
+      launchConfetti(100);
+    });
+
+    copyPassBtn.addEventListener('click', () => {
+      const t = translations[currentLang];
+      const name = document.getElementById('pass-name').textContent;
+      const handle = document.getElementById('pass-handle').textContent;
+      const era = t[selectedEraKey];
+      const day = t[selectedDayKey];
+
+      const summary = currentLang === 'tc'
+        ? `SUPER BLOCK // 城市闖關計劃 數位玩家通行證\n玩家：${name} (${handle})\n最愛年代：${era}\n場次：${day}\n累積經驗值：${totalXP} XP\n活動資訊：2026年12月12–13日 • 香港學生中心 • @SUPERBLOCK.HK`
+        : `SUPER BLOCK // 城市闖關計劃 PLAYER PASS\nPlayer: ${name} (${handle})\nMario Era: ${era}\nSession: ${day}\nEarned XP: ${totalXP} XP\nEvent: DEC 12–13, 2026 • STUDENT HUB, HONG KONG • @SUPERBLOCK.HK`;
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = summary;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        copyFeedback.textContent = t.pass_copied;
+        playCoinChime();
+        setTimeout(() => {
+          copyFeedback.textContent = translations[currentLang].pass_confirmed;
+        }, 2500);
+      } catch (err) {
+        copyFeedback.textContent = t.pass_confirmed;
+      }
+    });
+
+    editPassBtn.addEventListener('click', () => {
+      playerPassWrapper.classList.add('hidden');
+      rsvpFormCard.classList.remove('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 10. CONFETTI PARTICLE ENGINE
+    // ---------------------------------------------------------
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimating = false;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count = 90) {
+      const palette = ['#E52521', '#049CD8', '#FBD000', '#181A1F'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          life: 140 + Math.random() * 60,
+        });
+      }
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.rot += p.vrot;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.strokeStyle = '#181A1F';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(
+        (p) => p.life > 0 && p.y < confettiCanvas.height + 30
+      );
+
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZE SAVED LANGUAGE ON LOAD
+    // ---------------------------------------------------------
+    (function initLanguage() {
+      let saved = 'en';
+      try {
+        const stored = localStorage.getItem('superblock_lang');
+        if (stored === 'tc' || stored === 'en') saved = stored;
+      } catch (err) {
+        // Ignore storage errors
+      }
+      setLanguage(saved, false);
+    })();
+  </script>
+</body>
+</html>
